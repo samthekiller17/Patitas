@@ -213,3 +213,31 @@ Se implementó `Pila` **reutilizando la clase `Nodo`** en lugar de un arreglo:
 | **`Cola`** | **FIFO** (primero en entrar, primero en salir) | Sala de espera general y cola de urgencias | `encolar` / `desencolar` / `verFrente`: **$O(1)$** |
 | **`Pila`** | **LIFO** (último en entrar, primero en salir) | Historial de `deshacer` y `rehacer` en `Editor` | `apilar` / `desapilar` / `verTope`: **$O(1)$** |
 | **`Map`** *(índice en `RegistroClinico`)* | Clave–valor (hash) | Asociar nombre de mascota con su `ListaEnlazada` | `get` / `set` / `has` / `delete`: **$O(1)$ promedio** |
+
+
+---
+
+## Día 3: Recursión e integración
+
+### MiniReto 9: El catálogo anidado (`src/catalogo.js`)
+
+#### Diseño recursivo de cada función
+
+| Función | Caso base | Reducción | Combinación |
+| :--- | :--- | :--- | :--- |
+| `contarServicios(cat)` | Implícito: `subcategorias` vacía (`for...of` no itera) o `!cat` → `0`. | Llama `contarServicios(sub)` sobre cada subcategoría (un nivel más abajo). | Suma `cat.servicios.length` + el resultado de cada subcategoría. |
+| `listarCatalogo(cat, nivel)` | Implícito: `subcategorias` vacía (solo imprime la categoría y sus servicios). | Llama `listarCatalogo(sub, nivel + 1)` incrementando la sangría. | Concatena/imprime la categoría, sus servicios y el listado de cada subcategoría. |
+| `profundidad(cat)` | Explícito: si `!cat` devuelve `0`; si `subcategorias.length === 0` devuelve `1`. | Llama `profundidad(sub)` sobre cada subcategoría. | Devuelve `1 + max(profundidad(sub))`. |
+
+- **Verificación de extensibilidad**: Con el catálogo original, `contarServicios` devuelve **`9`** y `profundidad` devuelve **`3`**. Al agregar `"Oftalmología"` (con `"Evaluación oftalmológica"`, `$120.000`) dentro de `"Especializada"`, sin modificar ninguna función, `contarServicios` pasa a **`10`** y `profundidad` pasa a **`4`**.
+
+#### Traza de la pila de llamadas: `contarServicios(Cirugías)`
+
+```text
+1. Push: contarServicios("Cirugías")          → servicios.length = 0; recorre subcategorias [Esterilización, Limpieza dental]
+2.   Push: contarServicios("Esterilización")  → servicios.length = 2; subcategorias = [] (caso base)
+3.   Pop:  contarServicios("Esterilización")  → retorna 2  (total en Cirugías = 0 + 2 = 2)
+4.   Push: contarServicios("Limpieza dental") → servicios.length = 1; subcategorias = [] (caso base)
+5.   Pop:  contarServicios("Limpieza dental") → retorna 1  (total en Cirugías = 2 + 1 = 3)
+6. Pop:  contarServicios("Cirugías")          → retorna 3
+```
