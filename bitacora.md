@@ -198,3 +198,18 @@ Se implementó `Pila` **reutilizando la clase `Nodo`** en lugar de un arreglo:
 | 6 | `rehacer` | `[agregar B, agregar A]` | `[eliminar A]` | `[A, B]` |
 | 7 | `agregar C` | `[agregar C, agregar B, agregar A]` | `[]` *(limpiada)* | `[A, B, C]` |
 | 8 | `rehacer` | `[agregar C, agregar B, agregar A]` | `[]` *(devuelve `false`)* | `[A, B, C]` |
+
+
+---
+
+### MiniReto 8: Patitas v0.2 — Recepción completa e integración
+
+#### Tabla de estructuras del motor Patitas v0.2
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales y complejidad |
+| :--- | :--- | :--- | :--- |
+| **`Nodo`** | Enlace directo | Unidad base de lista, cola y pila | Crear / enlazar: **$O(1)$** |
+| **`ListaEnlazada`** | Secuencial (dinámica) | Historial clínico independiente por mascota | `agregarAlInicio` / `agregarAlFinal`: **$O(1)$**; `buscar` / `insertarDespuesDe` / `eliminar`: **$O(n)$** |
+| **`Cola`** | **FIFO** (primero en entrar, primero en salir) | Sala de espera general y cola de urgencias | `encolar` / `desencolar` / `verFrente`: **$O(1)$** |
+| **`Pila`** | **LIFO** (último en entrar, primero en salir) | Historial de `deshacer` y `rehacer` en `Editor` | `apilar` / `desapilar` / `verTope`: **$O(1)$** |
+| **`Map`** *(índice en `RegistroClinico`)* | Clave–valor (hash) | Asociar nombre de mascota con su `ListaEnlazada` | `get` / `set` / `has` / `delete`: **$O(1)$ promedio** |
