@@ -107,3 +107,23 @@ Caso 3 — Eliminar la cola [C]:
 
 **¿Por qué eliminar la cola es $O(n)$ aunque tengamos la referencia `this.cola`?**  
 Porque en una lista **simplemente enlazada** cada nodo solo conoce a su `siguiente`, nunca a su `anterior`. Para desconectar el último nodo y dejar la nueva cola con `siguiente = null`, necesitamos localizar al **penúltimo nodo (`anterior`)**, y la única forma de llegar a él es recorriendo desde `cabeza` hasta `actual === this.cola` ($O(n)$).
+
+
+---
+
+### MiniReto 4: Patitas v0.1 — Historiales completos
+
+#### Resultados verificados (`node src/reporte.js`)
+- **Lola (gata)**: 3 atenciones, costo total **`$275.000`**, última vacunación `02/02 (Dra. Ríos)`.
+- **Toby (perro)**: 3 atenciones, costo total **`$265.000`**, última vacunación `05/04 (Dra. Ríos)`.
+- **Mía (gata)**: 2 atenciones, costo total **`$280.000`**, última vacunación `sin registro`.
+
+#### Tabla comparativa: `ListaEnlazada` vs. Arreglo
+
+| Operación | `ListaEnlazada` (con `cabeza` y `cola`) | Arreglo (`Array`) | Explicación |
+| :--- | :---: | :---: | :--- |
+| **Agregar al final** | **$O(1)$** | **$O(1)$ amortizado** | La lista enlaza en `this.cola`; el arreglo usa `push` (ocasionalmente redimensiona). |
+| **Agregar al inicio** | **$O(1)$** | **$O(n)$** | La lista solo cambia `cabeza`; `unshift` en un arreglo desplaza los `n` elementos. |
+| **Acceder a la atención número `k`** | **$O(n)$** ($O(k)$) | **$O(1)$** | La lista debe recorrer nodo a nodo desde `cabeza`; el arreglo calcula la dirección directa `arr[k]`. |
+| **Buscar por condición** | **$O(n)$** | **$O(n)$** | En datos sin ordenar, ambas deben inspeccionar elemento por elemento hasta hallar coincidencia. |
+| **Eliminar la primera** | **$O(1)$** | **$O(n)$** | La lista solo mueve `cabeza = cabeza.siguiente`; `shift` en un arreglo desplaza los `n - 1` elementos restantes. |
