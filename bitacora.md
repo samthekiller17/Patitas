@@ -174,3 +174,27 @@ frente ─► [Toby | •] ─► [Mía | null] ◄─ final                  (t
 - **Promedio urgencias**: `(10 + 15 + 0) / 3 = 8.33 min`.
 - **Promedio generales**: `(0 + 75 + 80 + 80) / 4 = 58.75 min`.
 - **Verificación contra el programa (`node src/simulacion.js`)**: El programa produjo **exactamente el mismo orden, horas de atención, esperas individuales y promedios** que el cálculo manual (cero discrepancias). Ninguna mascota fue atendida antes de su hora de llegada y ninguna consulta general pasó delante de una urgencia en espera.
+
+
+---
+
+### MiniReto 7: Deshacer y rehacer (`Pila` LIFO y `Editor`)
+
+#### Decisión de diseño: `Pila` con nodos vs. arreglo
+
+Se implementó `Pila` **reutilizando la clase `Nodo`** en lugar de un arreglo:
+- Mantiene coherencia arquitectónica con `ListaEnlazada` y `Cola` (todas construidas sobre `Nodo`).
+- Garantiza **$O(1)$ estricto en peor caso** para `apilar`, `desapilar`, `verTope`, `estaVacia` y `tamanio` (sin realocaciones periódicas de capacidad interna de un arreglo).
+
+#### Traza de las dos pilas en los 8 pasos
+
+| Paso | Operación | Pila `deshacer` (tope a izquierda) | Pila `rehacer` (tope a izquierda) | Historial de Lola |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | `agregar A` | `[agregar A]` | `[]` | `[A]` |
+| 2 | `agregar B` | `[agregar B, agregar A]` | `[]` | `[A, B]` |
+| 3 | `eliminar A` | `[eliminar A, agregar B, agregar A]` | `[]` | `[B]` |
+| 4 | `deshacer` | `[agregar B, agregar A]` | `[eliminar A]` | `[B, A]` |
+| 5 | `deshacer` | `[agregar A]` | `[agregar B, eliminar A]` | `[A]` |
+| 6 | `rehacer` | `[agregar B, agregar A]` | `[eliminar A]` | `[A, B]` |
+| 7 | `agregar C` | `[agregar C, agregar B, agregar A]` | `[]` *(limpiada)* | `[A, B, C]` |
+| 8 | `rehacer` | `[agregar C, agregar B, agregar A]` | `[]` *(devuelve `false`)* | `[A, B, C]` |
