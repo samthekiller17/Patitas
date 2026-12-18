@@ -1,6 +1,6 @@
-const { simularManana } = require("./Recepcion");
-const RegistroClinico = require("./RegistroClinico");
-const Editor = require("./Editor");
+const { simularManana } = require("./dominio/Recepcion");
+const RegistroClinico = require("./dominio/RegistroClinico");
+const Editor = require("./dominio/Editor");
 
 const turnosSabado = [
   { hora: "8:00", mascota: "Toby", tipo: "General", motivo: "Control de vacunas", veterinario: "Dra. Ríos", costo: 85000 },

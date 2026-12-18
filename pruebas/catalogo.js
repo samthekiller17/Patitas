@@ -5,7 +5,7 @@ const {
   listarCatalogo,
   profundidad,
   agregarOftalmologia,
-} = require("../src/catalogo");
+} = require("../src/dominio/catalogo");
 
 function probar(nombre, fn) {
   try {
@@ -43,7 +43,7 @@ const {
   rutaDeServicio,
   precioPaquete,
   serviciosEnRango,
-} = require("../src/catalogo");
+} = require("../src/dominio/catalogo");
 
 console.log("\n=== PRUEBAS MINIRRETO 10: Búsquedas, rutas, paquetes y rangos ===");
 

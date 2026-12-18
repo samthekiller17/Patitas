@@ -1,4 +1,4 @@
-const Nodo = require("../src/Nodo");
+const Nodo = require("../src/estructuras/Nodo");
 
 // Atenciones de Lola (gata de 4 años)
 const nodo1 = new Nodo({

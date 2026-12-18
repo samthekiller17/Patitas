@@ -1,7 +1,7 @@
 const assert = require("assert");
-const Pila = require("../src/Pila");
-const RegistroClinico = require("../src/RegistroClinico");
-const Editor = require("../src/Editor");
+const Pila = require("../src/estructuras/Pila");
+const RegistroClinico = require("../src/dominio/RegistroClinico");
+const Editor = require("../src/dominio/Editor");
 
 function probar(nombre, fn) {
   try {

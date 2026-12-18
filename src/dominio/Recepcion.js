@@ -1,4 +1,4 @@
-const Cola = require("./Cola");
+const Cola = require("../estructuras/Cola");
 
 function horaAMinutos(horaStr) {
   const [h, m] = String(horaStr).split(":").map(Number);

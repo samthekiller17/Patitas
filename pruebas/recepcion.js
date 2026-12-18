@@ -1,5 +1,5 @@
 const assert = require("assert");
-const { Recepcion, simularManana } = require("../src/Recepcion");
+const { Recepcion, simularManana } = require("../src/dominio/Recepcion");
 
 function probar(nombre, fn) {
   try {

@@ -288,3 +288,23 @@ En `imprimirAlReves()`, la llamada recursiva `recorrer(nodo.siguiente)` ocurre *
 | `costoTotal` vs. `costoTotalRecursivo` | **$O(n)$ / $O(1)$** | **$O(n)$ / $O(n)$** | **Iterativa (`costoTotal`)**: misma velocidad lineal pero con espacio constante $O(1)$, segura para historiales largos. |
 | `buscar` vs. `buscarRecursivo` | **$O(n)$ / $O(1)$** | **$O(n)$ / $O(n)$** | **Iterativa (`buscar`)**: evita el costo de $O(n)$ en la pila de llamadas cuando el elemento está cerca del final o no existe. |
 | `imprimirAlReves` | *(requeriría pila/arreglo $O(n)$)* | **$O(n)$ / $O(n)$** | **Recursiva (solo para historiales cortos)** o iterativa con pila explícita si el historial pudiera crecer a miles de atenciones. |
+
+
+---
+
+### MiniReto 12: Patitas v1.0 — Cierre de la semana y resumen de los 12 MiniRetos
+
+| MiniReto | Qué se construyó | Estructura elegida y por qué |
+| :---: | :--- | :--- |
+| **1** | `Nodo` y `pruebas/nodos.js` (Lola `$275.000` + enlace perdido) | **`Nodo`**: unidad mínima enlazada por referencia ($O(1)$) sin depender de arreglos. |
+| **2** | `ListaEnlazada` con `cabeza`, `cola`, `tamanio`, inserción $O(1)$ y 6 casos | **`ListaEnlazada`**: permite agregar atenciones nuevas al final y digitalizaciones al inicio en $O(1)$ sin desplazar elementos. |
+| **3** | `buscar`, `insertarDespuesDe`, `eliminar` y 6 casos borde | **`ListaEnlazada`**: inserta o desconecta nodos reasignando enlaces sin copiar el resto del historial. |
+| **4** | `RegistroClinico` y `src/reporte.js` (v0.1) | **`Map` + `ListaEnlazada`**: acceso $O(1)$ al paciente por nombre + historial dinámico independiente por mascota. |
+| **5** | `Cola` FIFO y benchmark `100.000` turnos (`37.41 ms` vs. `554.80 ms`) | **`Cola` con nodos**: elimina el costo $O(n)$ de `Array.shift()` logrando $O(1)$ real en atención por orden de llegada. |
+| **6** | `Recepcion` con dos colas y `src/simulacion.js` (sábado) | **Dos `Cola` FIFO (`urgencias` + `generales`)**: prioriza urgencias en $O(1)$ preservando el orden de llegada dentro de cada grupo. |
+| **7** | `Pila` LIFO y `Editor` (`deshacer`/`rehacer`, 8 pasos) | **Dos `Pila` LIFO**: la última acción registrada es siempre la primera en revertirse o reaplicarse en $O(1)$. |
+| **8** | Simulación integrada con `Editor` y validación de sala vacía (v0.2) | **Composición de `Cola` + `Pila` + `ListaEnlazada`**: cada responsabilidad vive aislada en la estructura que mejor la resuelve. |
+| **9** | `catalogo.js` (`{ nombre, servicios, subcategorias }`) recursivo | **Árbol JSON + recursión**: soporta cualquier profundidad de subcategorías sin ciclos anidados fijos. |
+| **10** | `buscarServicio`, `rutaDeServicio`, `precioPaquete` (`$702.000`) y `serviciosEnRango` | **Búsqueda en profundidad (DFS)** con retorno temprano y separación de suma recursiva + descuento único final. |
+| **11** | Métodos recursivos en `ListaEnlazada`, `imprimirAlReves()` sin arreglos y prueba `100.000` | **Iteración oficial ($O(1)$ memoria)** para tamaño/costo/búsqueda; recursión estudiada por su costo $O(n)$ en call stack. |
+| **12** | Reorganización `estructuras/` + `dominio/`, `demo.js`, `pruebas/todo.js` y lanzamiento **v1.0** | Arquitectura modular verificada de punta a punta y probada con un clon limpio desde GitHub. |
