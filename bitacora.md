@@ -71,3 +71,39 @@ cabeza
 | `obtenerTamanio()` | **$O(1)$** | **$O(1)$** | Devuelve el contador `this.tamanio` mantenido en cada mutación. |
 | `recorrer(callback)` | **$O(n)$** | **$O(1)$** | Visita cada uno de los `n` nodos exactamente una vez. |
 | `aArreglo()` | **$O(n)$** | **$O(n)$** | Recorre los `n` nodos y crea un arreglo de tamaño `n`. |
+
+
+---
+
+### MiniReto 3: Corregir el historial sin romper la cadena
+
+#### Dibujos de los 3 casos de eliminación
+
+```text
+Caso 1 — Eliminar la cabeza [A]:
+  Antes:   cabeza ─► [A | •] ─► [B | •] ─► [C | null] ◄─ cola
+  Después: cabeza ─► [B | •] ─► [C | null] ◄─ cola
+
+Caso 2 — Eliminar un nodo intermedio [B]:
+  Antes:   cabeza ─► [A | •] ─► [B | •] ─► [C | null] ◄─ cola
+                     anterior    actual
+  Después: cabeza ─► [A | •] ────────────► [C | null] ◄─ cola
+                     (anterior.siguiente = actual.siguiente)
+
+Caso 3 — Eliminar la cola [C]:
+  Antes:   cabeza ─► [A | •] ─► [B | •] ─► [C | null] ◄─ cola
+                                anterior    actual
+  Después: cabeza ─► [A | •] ─► [B | null] ◄─ cola
+                     (anterior.siguiente = null; cola = anterior)
+```
+
+#### Complejidad y por qué eliminar la cola requiere recorrer la lista
+
+| Operación | Tiempo | Espacio auxiliar |
+| :--- | :---: | :---: |
+| `buscar(condicion)` | **$O(n)$** | **$O(1)$** |
+| `insertarDespuesDe(condicion, dato)` | **$O(n)$** | **$O(1)$** |
+| `eliminar(condicion)` | **$O(n)$** (en cabeza es $O(1)$) | **$O(1)$** |
+
+**¿Por qué eliminar la cola es $O(n)$ aunque tengamos la referencia `this.cola`?**  
+Porque en una lista **simplemente enlazada** cada nodo solo conoce a su `siguiente`, nunca a su `anterior`. Para desconectar el último nodo y dejar la nueva cola con `siguiente = null`, necesitamos localizar al **penúltimo nodo (`anterior`)**, y la única forma de llegar a él es recorriendo desde `cabeza` hasta `actual === this.cola` ($O(n)$).

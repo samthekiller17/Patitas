@@ -90,3 +90,75 @@ probar("6. agregarAlInicio en lista con varios nodos y recorrer(callback)", () =
   assert.deepStrictEqual(visitados, ["A", "B", "C"]);
   assert.deepStrictEqual(lista.aArreglo(), ["A", "B", "C"]);
 });
+
+
+console.log("\n=== PRUEBAS MINIRRETO 3: Búsqueda, inserción intermedia y eliminación (6 casos borde) ===");
+
+probar("7. Eliminar en lista vacía devuelve null sin alterar referencias", () => {
+  const lista = new ListaEnlazada();
+  assert.strictEqual(lista.eliminar((x) => x === "A"), null);
+  assert.strictEqual(lista.cabeza, null);
+  assert.strictEqual(lista.cola, null);
+  assert.strictEqual(lista.obtenerTamanio(), 0);
+});
+
+probar("8. Eliminar el único nodo deja cabeza y cola en null", () => {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal("A");
+  assert.strictEqual(lista.eliminar((x) => x === "A"), "A");
+  assert.strictEqual(lista.cabeza, null);
+  assert.strictEqual(lista.cola, null);
+  assert.strictEqual(lista.obtenerTamanio(), 0);
+  assert.deepStrictEqual(lista.aArreglo(), []);
+});
+
+probar("9. Eliminar la cabeza actualiza cabeza correctamente", () => {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal("A");
+  lista.agregarAlFinal("B");
+  lista.agregarAlFinal("C");
+  assert.strictEqual(lista.eliminar((x) => x === "A"), "A");
+  assert.strictEqual(lista.cabeza.dato, "B");
+  assert.strictEqual(lista.cola.dato, "C");
+  assert.strictEqual(lista.obtenerTamanio(), 2);
+  assert.deepStrictEqual(lista.aArreglo(), ["B", "C"]);
+});
+
+probar("10. Eliminar la cola actualiza cola y deja cola.siguiente === null", () => {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal("A");
+  lista.agregarAlFinal("B");
+  lista.agregarAlFinal("C");
+  assert.strictEqual(lista.eliminar((x) => x === "C"), "C");
+  assert.strictEqual(lista.cabeza.dato, "A");
+  assert.strictEqual(lista.cola.dato, "B");
+  assert.strictEqual(lista.cola.siguiente, null);
+  assert.strictEqual(lista.obtenerTamanio(), 2);
+  assert.deepStrictEqual(lista.aArreglo(), ["A", "B"]);
+});
+
+probar("11. Eliminar inexistente devuelve null y no modifica la lista", () => {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal("A");
+  lista.agregarAlFinal("B");
+  assert.strictEqual(lista.eliminar((x) => x === "Z"), null);
+  assert.strictEqual(lista.cabeza.dato, "A");
+  assert.strictEqual(lista.cola.dato, "B");
+  assert.strictEqual(lista.obtenerTamanio(), 2);
+  assert.deepStrictEqual(lista.aArreglo(), ["A", "B"]);
+});
+
+probar("12. insertarDespuesDe la cola actualiza cola + buscar funciona", () => {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal("A");
+  lista.agregarAlFinal("B");
+  assert.strictEqual(lista.buscar((x) => x === "B"), "B");
+  assert.strictEqual(lista.buscar((x) => x === "Z"), null);
+  assert.strictEqual(lista.insertarDespuesDe((x) => x === "B", "C"), true);
+  assert.strictEqual(lista.cola.dato, "C");
+  assert.strictEqual(lista.cola.siguiente, null);
+  assert.strictEqual(lista.obtenerTamanio(), 3);
+  assert.strictEqual(lista.insertarDespuesDe((x) => x === "A", "A2"), true);
+  assert.deepStrictEqual(lista.aArreglo(), ["A", "A2", "B", "C"]);
+  assert.strictEqual(lista.insertarDespuesDe((x) => x === "NO", "X"), false);
+});
