@@ -162,3 +162,48 @@ probar("12. insertarDespuesDe la cola actualiza cola + buscar funciona", () => {
   assert.deepStrictEqual(lista.aArreglo(), ["A", "A2", "B", "C"]);
   assert.strictEqual(lista.insertarDespuesDe((x) => x === "NO", "X"), false);
 });
+
+
+console.log("\n=== PRUEBAS MINIRRETO 11: Métodos recursivos vs. iterativos (Lola, Toby, Mía) ===");
+
+probar("13. tamanioRecursivo, costoTotalRecursivo y buscarRecursivo coinciden con iterativos en Lola, Toby y Mía", () => {
+  const historiales = {
+    Lola: [
+      { fecha: "02/02", motivo: "Vacunación anual", veterinario: "Dra. Ríos", costo: 85000 },
+      { fecha: "15/03", motivo: "Control de peso", veterinario: "Dr. Gómez", costo: 40000 },
+      { fecha: "20/05", motivo: "Limpieza dental", veterinario: "Dra. Ríos", costo: 150000 },
+    ],
+    Toby: [
+      { fecha: "10/01", motivo: "Consulta por cojera", veterinario: "Dr. Gómez", costo: 60000 },
+      { fecha: "12/01", motivo: "Radiografía de pata", veterinario: "Dr. Gómez", costo: 120000 },
+      { fecha: "05/04", motivo: "Vacunación anual", veterinario: "Dra. Ríos", costo: 85000 },
+    ],
+    Mia: [
+      { fecha: "18/02", motivo: "Esterilización", veterinario: "Dra. Ríos", costo: 280000 },
+      { fecha: "25/02", motivo: "Control posquirúrgico", veterinario: "Dra. Ríos", costo: 0 },
+    ],
+  };
+
+  for (const atenciones of Object.values(historiales)) {
+    const lista = new ListaEnlazada();
+    for (const a of atenciones) lista.agregarAlFinal(a);
+
+    assert.strictEqual(lista.tamanioRecursivo(), lista.obtenerTamanio());
+    assert.strictEqual(lista.costoTotalRecursivo(), lista.costoTotal());
+    const esVacuna = (a) => a.motivo.toLowerCase().includes("vacunación");
+    assert.deepStrictEqual(lista.buscarRecursivo(esVacuna), lista.buscar(esVacuna));
+  }
+});
+
+probar("14. imprimirAlReves muestra de la atención más reciente a la más antigua sin arreglos internos", () => {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal({ fecha: "02/02", motivo: "Vacunación" });
+  lista.agregarAlFinal({ fecha: "15/03", motivo: "Control de peso" });
+  lista.agregarAlFinal({ fecha: "20/05", motivo: "Limpieza dental" });
+
+  let secuencia = "";
+  lista.imprimirAlReves((dato) => {
+    secuencia += `${dato.fecha}|`;
+  });
+  assert.strictEqual(secuencia, "20/05|15/03|02/02|");
+});

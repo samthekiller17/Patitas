@@ -264,3 +264,27 @@ Si en lugar de separar `_sumarServiciosRecursivo(categoria)` de `precioPaquete(c
 - `buscarServicio` con retorno temprano: `"Rabia"` (`$45.000`), `"Gata"` (`$280.000`), `"Peluquería"` (`null`).
 - `rutaDeServicio`: `"Gata"` → `["Patitas", "Cirugías", "Esterilización", "Gata"]`; `"Peluquería"` → `null`.
 - `serviciosEnRango(catalogo, 80000, 150000)`: 5 servicios exactos (`Consulta a domicilio`, `Dermatología`, `Cardiología`, `Con anestesia`, `Triple felina`).
+
+
+---
+
+### MiniReto 11: El historial de forma recursiva
+
+#### ¿Por qué `imprimirAlReves()` invierte el historial sin arreglos ni pilas explícitas?
+
+En `imprimirAlReves()`, la llamada recursiva `recorrer(nodo.siguiente)` ocurre **antes** de imprimir `nodo.dato`. Por eso cada llamada queda pausada en la **pila de llamadas (call stack)** del motor JavaScript (LIFO) hasta alcanzar `nodo === null`. Cuando la recursión empieza a regresar, los marcos se desapilan en orden inverso: primero imprime el último nodo (`20/05`), luego el penúltimo (`15/03`) y al final la cabeza (`02/02`).
+
+#### Prueba de desbordamiento con `100.000` atenciones (`node benchmarks/recursividad.js`)
+
+- `obtenerTamanio()` y `costoTotal()` (iterativo) funcionaron sin problemas (`100.000` nodos, `$100.000.000`).
+- `tamanioRecursivo()` lanzó **`RangeError: Maximum call stack size exceeded`**.
+- **Causa**: A diferencia de un ciclo `while` que reutiliza una sola variable `actual` ($O(1)$ en memoria), cada llamada recursiva reserva un marco de ejecución en la call stack hasta llegar al caso base, consumiendo **$O(n)$ en memoria de pila**. Con `100.000` nodos se supera el límite de marcos simultáneos de V8/Node.js.
+
+#### Tabla comparativa: versión iterativa vs. versión recursiva
+
+| Operación | Iterativa (Tiempo / Memoria) | Recursiva (Tiempo / Memoria) | Versión oficial elegida y justificación |
+| :--- | :---: | :---: | :--- |
+| `obtenerTamanio` vs. `tamanioRecursivo` | **$O(1)$ / $O(1)$** | **$O(n)$ / $O(n)$** | **Iterativa/almacenada (`obtenerTamanio`)**: respuesta instantánea $O(1)$ sin riesgo de desbordar la pila. |
+| `costoTotal` vs. `costoTotalRecursivo` | **$O(n)$ / $O(1)$** | **$O(n)$ / $O(n)$** | **Iterativa (`costoTotal`)**: misma velocidad lineal pero con espacio constante $O(1)$, segura para historiales largos. |
+| `buscar` vs. `buscarRecursivo` | **$O(n)$ / $O(1)$** | **$O(n)$ / $O(n)$** | **Iterativa (`buscar`)**: evita el costo de $O(n)$ en la pila de llamadas cuando el elemento está cerca del final o no existe. |
+| `imprimirAlReves` | *(requeriría pila/arreglo $O(n)$)* | **$O(n)$ / $O(n)$** | **Recursiva (solo para historiales cortos)** o iterativa con pila explícita si el historial pudiera crecer a miles de atenciones. |
