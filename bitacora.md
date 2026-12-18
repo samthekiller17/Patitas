@@ -241,3 +241,26 @@ Se implementó `Pila` **reutilizando la clase `Nodo`** en lugar de un arreglo:
 5.   Pop:  contarServicios("Limpieza dental") → retorna 1  (total en Cirugías = 2 + 1 = 3)
 6. Pop:  contarServicios("Cirugías")          → retorna 3
 ```
+
+
+---
+
+### MiniReto 10: Buscar en profundidad — rutas, paquetes y rangos
+
+#### Error más común: aplicar el descuento en cada llamada recursiva
+
+Si en lugar de separar `_sumarServiciosRecursivo(categoria)` de `precioPaquete(categoria)`, aplicáramos `* 0.9` en cada nivel recursivo sobre `"Cirugías"`:
+
+- **Cálculo incorrecto (descuento repetido en cada llamada)**:
+  1. `Esterilización`: `($280.000 + $350.000) × 0.9 = $630.000 × 0.9 = $567.000`
+  2. `Limpieza dental`: `$150.000 × 0.9 = $135.000`
+  3. `Cirugías`: `($567.000 + $135.000) × 0.9 = $702.000 × 0.9 = $631.800`
+  - **Resultado erróneo**: **`$631.800`** (se aplicó un descuento compuesto de $1 - 0.9^2 = \mathbf{19\%}$ en vez de $10\%$; y con 3 niveles sería $27.1\%$!).
+- **Cálculo correcto (separando la suma recursiva del descuento único final)**:
+  - Suma bruta: `$280.000 + $350.000 + $150.000 = $780.000`.
+  - Descuento único del 10% al final: `$780.000 × 0.9 =` **`$702.000`**.
+
+#### Verificaciones realizadas (`node pruebas/catalogo.js`)
+- `buscarServicio` con retorno temprano: `"Rabia"` (`$45.000`), `"Gata"` (`$280.000`), `"Peluquería"` (`null`).
+- `rutaDeServicio`: `"Gata"` → `["Patitas", "Cirugías", "Esterilización", "Gata"]`; `"Peluquería"` → `null`.
+- `serviciosEnRango(catalogo, 80000, 150000)`: 5 servicios exactos (`Consulta a domicilio`, `Dermatología`, `Cardiología`, `Con anestesia`, `Triple felina`).

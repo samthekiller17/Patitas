@@ -111,6 +111,80 @@ function agregarOftalmologia(cat = catalogo) {
   return especializada;
 }
 
+function buscarServicio(categoria, nombre) {
+  if (!categoria) return null;
+  const objetivo = nombre.trim().toLowerCase();
+
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre.toLowerCase() === objetivo) {
+      return servicio; // retorno temprano inmediato
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const encontrado = buscarServicio(sub, nombre);
+    if (encontrado !== null) {
+      return encontrado; // detiene la búsqueda apenas encuentra
+    }
+  }
+
+  return null;
+}
+
+function rutaDeServicio(categoria, nombre) {
+  if (!categoria) return null;
+  const objetivo = nombre.trim().toLowerCase();
+
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre.toLowerCase() === objetivo) {
+      return [categoria.nombre, servicio.nombre];
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const subRuta = rutaDeServicio(sub, nombre);
+    if (subRuta !== null) {
+      return [categoria.nombre, ...subRuta];
+    }
+  }
+
+  return null;
+}
+
+function _sumarServiciosRecursivo(categoria) {
+  if (!categoria) return 0;
+  let suma = 0;
+  for (const servicio of categoria.servicios) {
+    suma += servicio.precio;
+  }
+  for (const sub of categoria.subcategorias) {
+    suma += _sumarServiciosRecursivo(sub);
+  }
+  return suma;
+}
+
+function precioPaquete(categoria) {
+  const totalBruto = _sumarServiciosRecursivo(categoria);
+  return Math.round(totalBruto * 0.9);
+}
+
+function serviciosEnRango(categoria, min, max) {
+  if (!categoria) return [];
+  const resultados = [];
+
+  for (const servicio of categoria.servicios) {
+    if (servicio.precio >= min && servicio.precio <= max) {
+      resultados.push(servicio);
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    resultados.push(...serviciosEnRango(sub, min, max));
+  }
+
+  return resultados;
+}
+
 module.exports = {
   catalogo,
   crearCatalogoBase,
@@ -118,4 +192,8 @@ module.exports = {
   listarCatalogo,
   profundidad,
   agregarOftalmologia,
+  buscarServicio,
+  rutaDeServicio,
+  precioPaquete,
+  serviciosEnRango,
 };
