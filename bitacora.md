@@ -153,3 +153,24 @@ frente ─► [Toby | •] ─► [Mía | null] ◄─ final                  (t
 | **Arreglo (`push` + `shift`)** | **$O(1)$ amortizado** | **$O(n)$** | **$O(n^2)$** | **`554.80 ms`** |
 
 **Explicación de la diferencia**: `Cola.desencolar()` solo reasigna `this.frente = this.frente.siguiente` en tiempo constante **$O(1)$**, independientemente de cuántos turnos haya esperando. En cambio, `Array.prototype.shift()` elimina el índice `0` y debe **desplazar hacia la izquierda todos los elementos restantes** ($O(n)$ por cada llamado), acumulando un costo cuadrático **$O(n^2)$** al vaciar la fila. Por eso nuestra `Cola` resultó casi **15 veces más rápida** con 100.000 turnos.
+
+
+---
+
+### MiniReto 6: Urgencias primero (`Recepcion` y simulación del sábado)
+
+#### Cálculo manual de la mañana del sábado (consultas de 20 min, 1 consultorio)
+
+| Orden | Mascota | Tipo | Hora llegada | Inicio atención | Fin atención | Espera (min) | Cola al iniciar atención |
+| :---: | :--- | :--- | :---: | :---: | :---: | ---: | :--- |
+| 1 | Toby | General | 08:00 | 08:00 | 08:20 | 0 | Urgencias `[]`, Generales `[]` |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 08:40 | 10 | Urgencias `[]`, Generales `[Max, Simón]` |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 09:00 | 15 | Urgencias `[]`, Generales `[Max, Simón, Nala]` |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 09:20 | 0 | Llega justo al liberarse el consultorio; Generales `[Max, Simón, Nala]` |
+| 5 | Max | General | 08:05 | 09:20 | 09:40 | 75 | Urgencias `[]`, Generales `[Simón, Nala]` |
+| 6 | Simón | General | 08:20 | 09:40 | 10:00 | 80 | Urgencias `[]`, Generales `[Nala]` |
+| 7 | Nala | General | 08:40 | 10:00 | 10:20 | 80 | Urgencias `[]`, Generales `[]` |
+
+- **Promedio urgencias**: `(10 + 15 + 0) / 3 = 8.33 min`.
+- **Promedio generales**: `(0 + 75 + 80 + 80) / 4 = 58.75 min`.
+- **Verificación contra el programa (`node src/simulacion.js`)**: El programa produjo **exactamente el mismo orden, horas de atención, esperas individuales y promedios** que el cálculo manual (cero discrepancias). Ninguna mascota fue atendida antes de su hora de llegada y ninguna consulta general pasó delante de una urgencia en espera.
