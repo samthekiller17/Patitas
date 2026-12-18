@@ -1,0 +1,13 @@
+{
+  "name": "patitas-motor",
+  "version": "0.1.0",
+  "description": "Motor de gestión clínica veterinaria Patitas con estructuras de datos manuales.",
+  "main": "src/Nodo.js",
+  "scripts": {
+    "test:nodos": "node pruebas/nodos.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}
