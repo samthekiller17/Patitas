@@ -127,3 +127,29 @@ Porque en una lista **simplemente enlazada** cada nodo solo conoce a su `siguien
 | **Acceder a la atención número `k`** | **$O(n)$** ($O(k)$) | **$O(1)$** | La lista debe recorrer nodo a nodo desde `cabeza`; el arreglo calcula la dirección directa `arr[k]`. |
 | **Buscar por condición** | **$O(n)$** | **$O(n)$** | En datos sin ordenar, ambas deben inspeccionar elemento por elemento hasta hallar coincidencia. |
 | **Eliminar la primera** | **$O(1)$** | **$O(n)$** | La lista solo mueve `cabeza = cabeza.siguiente`; `shift` en un arreglo desplaza los `n - 1` elementos restantes. |
+
+
+---
+
+## Día 2: Colas, pilas y recepción
+
+### MiniReto 5: La sala de espera (`Cola` FIFO)
+
+#### Diagrama de `frente` y `final` (Lola, Toby, Mía)
+
+```text
+Tras encolar Lola, Toby y Mía:
+frente ─► [Lola | •] ─► [Toby | •] ─► [Mía | null] ◄─ final    (tamanio = 3)
+
+Tras desencolar una vez (sale Lola):
+frente ─► [Toby | •] ─► [Mía | null] ◄─ final                  (tamanio = 2)
+```
+
+#### Comparación real con 100.000 turnos (`node benchmarks/cola.js`)
+
+| Implementación | Encolar | Desencolar | Total para `n` turnos | Tiempo medido (`100.000` turnos) |
+| :--- | :---: | :---: | :---: | ---: |
+| **`Cola` con nodos (`frente`/`final`)** | **$O(1)$** | **$O(1)$** | **$O(n)$** | **`37.41 ms`** |
+| **Arreglo (`push` + `shift`)** | **$O(1)$ amortizado** | **$O(n)$** | **$O(n^2)$** | **`554.80 ms`** |
+
+**Explicación de la diferencia**: `Cola.desencolar()` solo reasigna `this.frente = this.frente.siguiente` en tiempo constante **$O(1)$**, independientemente de cuántos turnos haya esperando. En cambio, `Array.prototype.shift()` elimina el índice `0` y debe **desplazar hacia la izquierda todos los elementos restantes** ($O(n)$ por cada llamado), acumulando un costo cuadrático **$O(n^2)$** al vaciar la fila. Por eso nuestra `Cola` resultó casi **15 veces más rápida** con 100.000 turnos.
