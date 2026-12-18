@@ -27,3 +27,47 @@ cabeza
 ```
 
 **¿Qué ocurre y por qué?** Al asignar `null` a `nodo1.siguiente`, el ciclo `while (actual !== null)` imprime únicamente la primera atención (`02/02 Vacunación`) y se detiene de inmediato. Aunque `nodo2` y `nodo3` siguen apuntándose entre sí en memoria, ya no existe ningún camino desde `cabeza` para llegar a ellos: la cadena queda rota y el resto del historial se vuelve inalcanzable (y candidato al recolector de basura si no quedan otras variables apuntándolos).
+
+
+---
+
+### MiniReto 2: El historial clínico como lista enlazada
+
+#### Dibujos previos: 6 casos de inserción (`cabeza`, `cola`, `tamanio`)
+
+```text
+1) agregarAlFinal("A") en lista vacía:
+   Antes:   cabeza = null, cola = null, tamanio = 0
+   Después: cabeza ─► [A | null] ◄─ cola, tamanio = 1
+
+2) agregarAlFinal("B") en lista con 1 nodo:
+   Antes:   cabeza ─► [A | null] ◄─ cola, tamanio = 1
+   Después: cabeza ─► [A | •] ─► [B | null] ◄─ cola, tamanio = 2
+
+3) agregarAlFinal("C") en lista con varios nodos:
+   Antes:   cabeza ─► [A] ─► [B | null] ◄─ cola, tamanio = 2
+   Después: cabeza ─► [A] ─► [B] ─► [C | null] ◄─ cola, tamanio = 3
+
+4) agregarAlInicio("A") en lista vacía:
+   Antes:   cabeza = null, cola = null, tamanio = 0
+   Después: cabeza ─► [A | null] ◄─ cola, tamanio = 1
+
+5) agregarAlInicio("A") en lista con 1 nodo [B]:
+   Antes:   cabeza ─► [B | null] ◄─ cola, tamanio = 1
+   Después: cabeza ─► [A | •] ─► [B | null] ◄─ cola, tamanio = 2
+
+6) agregarAlInicio("A") en lista con varios nodos [B → C]:
+   Antes:   cabeza ─► [B] ─► [C | null] ◄─ cola, tamanio = 2
+   Después: cabeza ─► [A] ─► [B] ─► [C | null] ◄─ cola, tamanio = 3
+```
+
+#### Complejidad de cada método de `ListaEnlazada`
+
+| Método | Tiempo | Espacio auxiliar | Justificación |
+| :--- | :---: | :---: | :--- |
+| `agregarAlFinal(dato)` | **$O(1)$** | **$O(1)$** | Usa la referencia directa `this.cola` sin ciclos. |
+| `agregarAlInicio(dato)` | **$O(1)$** | **$O(1)$** | Enlaza el nuevo nodo directo a `this.cabeza` sin ciclos. |
+| `estaVacia()` | **$O(1)$** | **$O(1)$** | Comparación directa `this.cabeza === null`. |
+| `obtenerTamanio()` | **$O(1)$** | **$O(1)$** | Devuelve el contador `this.tamanio` mantenido en cada mutación. |
+| `recorrer(callback)` | **$O(n)$** | **$O(1)$** | Visita cada uno de los `n` nodos exactamente una vez. |
+| `aArreglo()` | **$O(n)$** | **$O(n)$** | Recorre los `n` nodos y crea un arreglo de tamaño `n`. |
